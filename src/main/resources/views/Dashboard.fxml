@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gestionquiz.controllers.DashboardController"
+            prefWidth="800" prefHeight="600">
+
+    <!-- TITRE EN HAUT -->
+    <top>
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #f0f0f0; -fx-padding: 10;">
+            <Text text="Tableau de bord Quiz" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Separator prefWidth="600"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <Label text="Sélectionnez un quiz pour commencer" style="-fx-font-size: 16px;"/>
+            <ListView fx:id="quizListView" prefHeight="400"/>
+            <Button fx:id="startQuizButton" text="Commencer le Quiz" onAction="#startQuiz"
+                    style="-fx-background-color:#4CAF50; -fx-text-fill:white; -fx-font-weight:bold;"/>
+        </VBox>
+    </center>
+</BorderPane>

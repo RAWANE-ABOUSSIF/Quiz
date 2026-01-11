@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gestionquiz.controllers.AdminController"
+            prefWidth="800" prefHeight="600">
+
+    <!-- TITRE -->
+    <top>
+        <Label text="Mode Admin - Ajouter une Question"
+               BorderPane.alignment="CENTER"
+               style="-fx-font-size: 24px; -fx-padding: 20 0 20 0; -fx-font-weight: bold;"/>
+    </top>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30"/>
+                <ColumnConstraints percentWidth="70"/>
+            </columnConstraints>
+
+            <!-- Liste des questions -->
+            <Label text="Questions du quiz:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ListView fx:id="questionsListView" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                      prefHeight="150"/>
+
+            <!-- Question -->
+            <Label text="Question:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="questionField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- Option A -->
+            <Label text="Option A:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="answerAField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <!-- Option B -->
+            <Label text="Option B:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="answerBField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <!-- Option C -->
+            <Label text="Option C:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="answerCField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <!-- Option D -->
+            <Label text="Option D:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <TextField fx:id="answerDField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <!-- Réponse correcte -->
+            <Label text="Réponse correcte:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="correctAnswerBox" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+            <!-- Temps limite -->
+            <Label text="Temps (secondes):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <TextField fx:id="timeField" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+            <!-- Image -->
+            <Label text="Image (facultatif):" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+            <HBox spacing="10" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                <Button text="Choisir Image" onAction="#handleSelectImage"/>
+                <ImageView fx:id="questionImageView" fitWidth="100" fitHeight="100" preserveRatio="true"/>
+            </HBox>
+
+            <!-- Status -->
+            <Label fx:id="statusLabel" GridPane.rowIndex="9" GridPane.columnIndex="0" GridPane.columnSpan="2"
+                   style="-fx-text-fill: green; -fx-font-weight: bold;"/>
+        </GridPane>
+    </center>
+
+    <!-- BOUTON AJOUTER EN BAS -->
+    <bottom>
+        <HBox alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Button text="Ajouter Question" onAction="#handleAddQuestion"
+                    style="-fx-font-size: 16px; -fx-padding: 10 20;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
